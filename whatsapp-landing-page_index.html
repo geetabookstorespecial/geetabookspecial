@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f2">
+    <meta name="description" content="Have a question? Start a conversation with us on WhatsApp.">
+    <title>Let's talk on WhatsApp</title>
+
+    <!-- Google Tag Manager -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag('js', new Date());
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!=='dataLayer'?'&l='+l:'';j.async=true;
+      j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+      f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-TXPRGRLF');
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #17231d;
+        background: #f5f7f2;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        --green: #168b58;
+        --green-dark: #106e46;
+        --muted: #64736a;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 85% 12%, rgba(205, 231, 210, .65), transparent 34rem),
+          #f5f7f2;
+      }
+
+      a { color: inherit; }
+
+      .page {
+        display: flex;
+        min-height: 100vh;
+        flex-direction: column;
+      }
+
+      .topbar {
+        display: flex;
+        width: min(1120px, calc(100% - 48px));
+        height: 84px;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0 auto;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 15px;
+        font-weight: 750;
+        letter-spacing: -.03em;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border-radius: 12px;
+        background: #ddf1e4;
+        color: var(--green-dark);
+      }
+
+      .brand-mark svg { width: 19px; height: 19px; }
+
+      .top-note {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 550;
+      }
+
+      main {
+        display: grid;
+        width: min(1120px, calc(100% - 48px));
+        flex: 1;
+        grid-template-columns: 1.08fr .92fr;
+        align-items: center;
+        gap: 50px;
+        margin: 0 auto;
+        padding: 48px 0 76px;
+      }
+
+      .copy { max-width: 570px; }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 24px;
+        color: var(--green-dark);
+        font-size: 12px;
+        font-weight: 750;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #30a66a;
+        content: "";
+      }
+
+      h1 {
+        max-width: 600px;
+        margin: 0;
+        font-size: clamp(46px, 6.5vw, 78px);
+        font-weight: 730;
+        letter-spacing: -.075em;
+        line-height: .99;
+      }
+
+      h1 span { color: var(--green); }
+
+      .intro {
+        max-width: 455px;
+        margin: 24px 0 30px;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.7;
+      }
+
+      .whatsapp-button {
+        display: inline-flex;
+        min-height: 58px;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 0 23px;
+        border: 0;
+        border-radius: 16px;
+        background: var(--green);
+        box-shadow: 0 10px 24px rgba(22, 139, 88, .2);
+        color: #fff;
+        font: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
+      }
+
+      .whatsapp-button:hover {
+        transform: translateY(-2px);
+        background: var(--green-dark);
+        box-shadow: 0 13px 28px rgba(22, 139, 88, .25);
+      }
+
+      .whatsapp-button:focus-visible {
+        outline: 3px solid #9ad8b3;
+        outline-offset: 4px;
+      }
+
+      .whatsapp-button svg { width: 21px; height: 21px; }
+
+      .small-print {
+        margin: 14px 0 0 3px;
+        color: #819087;
+        font-size: 12px;
+      }
+
+      .visual {
+        position: relative;
+        display: grid;
+        min-height: 430px;
+        place-items: center;
+      }
+
+      .visual-orbit {
+        position: absolute;
+        width: min(100%, 430px);
+        aspect-ratio: 1;
+        border: 1px solid rgba(37, 111, 73, .1);
+        border-radius: 50%;
+      }
+
+      .visual-orbit::before,
+      .visual-orbit::after {
+        position: absolute;
+        border: 1px solid rgba(37, 111, 73, .09);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .visual-orbit::before { inset: 34px; }
+      .visual-orbit::after { inset: 70px; }
+
+      .chat-card {
+        position: relative;
+        width: min(100%, 345px);
+        padding: 18px;
+        border: 1px solid rgba(33, 54, 42, .07);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, .92);
+        box-shadow: 0 26px 70px rgba(31, 56, 39, .12);
+        transform: rotate(2deg);
+      }
+
+      .chat-header {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 2px 2px 16px;
+        border-bottom: 1px solid #edf1ed;
+      }
+
+      .avatar {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        border-radius: 50%;
+        background: #e2f3e7;
+        color: var(--green-dark);
+      }
+
+      .avatar svg { width: 20px; height: 20px; }
+
+      .contact-name { font-size: 13px; font-weight: 750; }
+      .contact-status { margin-top: 3px; color: #7a8a80; font-size: 11px; }
+
+      .chat-body {
+        display: flex;
+        min-height: 225px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        padding: 21px 2px 13px;
+        background-image: radial-gradient(#edf2ed 1px, transparent 1px);
+        background-position: -4px -4px;
+        background-size: 14px 14px;
+      }
+
+      .bubble {
+        max-width: 86%;
+        padding: 12px 14px;
+        border-radius: 15px;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(32, 54, 40, .07);
+        color: #304137;
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      .bubble.outgoing {
+        align-self: flex-end;
+        border-bottom-right-radius: 5px;
+        background: #e4f5e8;
+      }
+
+      .bubble.incoming { border-bottom-left-radius: 5px; }
+
+      .bubble time {
+        display: block;
+        margin-top: 5px;
+        color: #829087;
+        font-size: 9px;
+        text-align: right;
+      }
+
+      .chat-footer {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding-top: 14px;
+      }
+
+      .input-pill {
+        flex: 1;
+        padding: 11px 13px;
+        border: 1px solid #edf1ed;
+        border-radius: 18px;
+        color: #98a39c;
+        font-size: 11px;
+      }
+
+      .send-mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--green);
+        color: white;
+        font-size: 15px;
+      }
+
+      footer {
+        padding: 19px 24px 25px;
+        color: #87938b;
+        font-size: 11px;
+        text-align: center;
+      }
+
+      @media (max-width: 760px) {
+        .topbar { height: 72px; }
+
+        main {
+          grid-template-columns: 1fr;
+          gap: 18px;
+          padding: 47px 0 38px;
+        }
+
+        .copy { margin: 0 auto; }
+        h1 { max-width: 520px; font-size: clamp(48px, 12vw, 70px); }
+        .intro { font-size: 15px; }
+        .visual { min-height: 350px; }
+        .visual-orbit { width: min(85vw, 350px); }
+        .chat-card { width: min(88%, 330px); }
+      }
+
+      @media (max-width: 420px) {
+        .topbar, main { width: calc(100% - 36px); }
+        .top-note { font-size: 11px; }
+        .visual { min-height: 320px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          transition-duration: .01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TXPRGRLF"
+      height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 18.5 6.2 15a8 8 0 1 1 3 3l-4.2.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 10.5c.6 1.5 1.6 2.5 3.2 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>LET'S CONNECT</span>
+        </div>
+        <div class="top-note">A real person is ready to help</div>
+      </header>
+
+      <main>
+        <section class="copy" aria-labelledby="headline">
+          <div class="eyebrow">Quick, easy, personal</div>
+          <h1 id="headline">Good things<br>start with <span>hello.</span></h1>
+          <p class="intro">
+            Have a question or want to know more? Send us a message on WhatsApp.
+            We’d love to hear from you.
+          </p>
+          <a
+            class="whatsapp-button"
+            href="https://wa.me/16837030330?text=Hi%2C%20I%27d%20like%20to%20know%20more."
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with us on WhatsApp"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20.5 11.7a8.6 8.6 0 0 1-12.7 7.5L3 20.5l1.4-4.6A8.6 8.6 0 1 1 20.5 11.7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M8.2 8.1c.3-.6.6-.6.9-.6h.4c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .6.5.9 1.3 1.6 2.2 2.1.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .3-.2 1.2-.7 1.7-.5.5-1.1.7-1.8.6-.7-.1-1.6-.4-2.7-1-1.4-.8-2.5-2-3.1-3.1-.6-1-.8-1.9-.7-2.5.1-.6.5-1 .9-1.2Z" fill="currentColor"/>
+            </svg>
+            Chat with us on WhatsApp
+          </a>
+          <p class="small-print">No forms, no waiting — just a friendly conversation.</p>
+        </section>
+
+        <aside class="visual" aria-label="Example WhatsApp conversation">
+          <div class="visual-orbit" aria-hidden="true"></div>
+          <div class="chat-card">
+            <div class="chat-header">
+              <div class="avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M20.5 11.7a8.6 8.6 0 0 1-12.7 7.5L3 20.5l1.4-4.6A8.6 8.6 0 1 1 20.5 11.7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M8.5 9c.5 1.5 1.5 2.5 3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-name">Our team</div>
+                <div class="contact-status">Usually replies quickly</div>
+              </div>
+            </div>
+            <div class="chat-body" aria-hidden="true">
+              <div class="bubble incoming">
+                Hi there! How can we help you today?
+                <time>10:42</time>
+              </div>
+              <div class="bubble outgoing">
+                I’d love to know more.
+                <time>10:43 &nbsp; ✓✓</time>
+              </div>
+              <div class="bubble incoming">
+                Of course — happy to help. What would you like to know?
+                <time>10:43</time>
+              </div>
+            </div>
+            <div class="chat-footer" aria-hidden="true">
+              <div class="input-pill">Type a message</div>
+              <div class="send-mark">➤</div>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <footer>We’re here to make it easy to get in touch.</footer>
+    </div>
+    <script>
+      document.querySelector('.whatsapp-button').addEventListener('click', function () {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'whatsapp_click',
+          contact_method: 'whatsapp',
+          phone_number: '16837030330'
+        });
+      });
+    </script>
+  </body>
+</html>
